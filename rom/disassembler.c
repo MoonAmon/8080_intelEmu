@@ -1,6 +1,17 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+/**
+ * @brief Disassembles a single Intel 8080 instruction.
+ *
+ * This function takes a buffer containing 8080 machine code and a program counter (PC)
+ * and disassembles the instruction at that PC. It prints the disassembled instruction
+ * to the console.
+ *
+ * @param codebuffer A pointer to the buffer containing the machine code.
+ * @param PC The program counter, indicating the position of the instruction to disassemble.
+ * @return The number of bytes in the disassembled instruction.
+ */
 int Disassemble8080Op(unsigned char *codebuffer, int PC) {
     unsigned char *code = &codebuffer[PC];
     int opbyte = 1;
@@ -260,6 +271,16 @@ int Disassemble8080Op(unsigned char *codebuffer, int PC) {
     return opbyte;
 }
 
+/**
+ * @brief The main entry point for the disassembler.
+ *
+ * This function reads an Intel 8080 ROM file, disassembles its contents, and prints
+ * the disassembled code to the console.
+ *
+ * @param argc The number of command-line arguments.
+ * @param argv An array of command-line arguments. Expects the ROM file path as the first argument.
+ * @return Returns 0 on successful execution, or 1 on failure.
+ */
 int main(int argc, char**argv) {
     FILE *ROM= fopen(argv[1], "rb");
     if (ROM == NULL) {
